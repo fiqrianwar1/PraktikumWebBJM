@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
+        // PERHATIKAN: Kita pakai 'user' (tanpa s) biar cocok sama Model kamu
+        Schema::create('user', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('username')->unique(); // Tambah ini
+            $table->string('role')->default('admin'); // Tambah ini
+            $table->string('email')->nullable(); // Opsional (biar gak error kalau ada sisa kode email)
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
@@ -27,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('user');
     }
 };
